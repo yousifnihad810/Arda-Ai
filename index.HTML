@@ -1,0 +1,102 @@
+
+<!DOCTYPE html>
+<html lang="ku" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ROZH AI</title>
+<style>
+body {
+  margin:0;
+  background:#080d1b;
+  color:white;
+  font-family:Arial;
+}
+header {
+  background:#101d35;
+  padding:22px;
+  text-align:center;
+  color:#55d7ff;
+  font-size:25px;
+  font-weight:bold;
+}
+#chat {
+  padding:15px;
+  height:65vh;
+  overflow:auto;
+}
+.msg {
+  padding:13px;
+  margin:10px 0;
+  border-radius:15px;
+  line-height:1.7;
+}
+.user {background:#245dc0}
+.bot {background:#172943}
+.bottom {
+  position:fixed;
+  bottom:0;
+  width:100%;
+  display:flex;
+  background:#101d35;
+  padding:10px;
+  box-sizing:border-box;
+  gap:8px;
+}
+input {
+  flex:1;
+  padding:14px;
+  border-radius:12px;
+  border:0;
+  background:#263650;
+  color:white;
+  min-width:0;
+}
+button {
+  background:#36aaff;
+  border:0;
+  padding:12px 17px;
+  border-radius:12px;
+  font-size:18px;
+}
+</style>
+</head>
+<body>
+
+<header>🤖 ROZH AI</header>
+
+<div id="chat">
+<div class="msg bot">
+بەخێربێیت بۆ ROZH AI 🚀<br>
+چۆن دەتوانم یارمەتیت بدەم؟
+</div>
+</div>
+
+<div class="bottom">
+<input id="question" placeholder="پرسیارەکەت بنووسە...">
+<button onclick="send()">➤</button>
+</div>
+
+<script>
+function send(){
+ let q=document.getElementById("question");
+ let text=q.value.trim();
+ if(!text)return;
+
+ let chat=document.getElementById("chat");
+ chat.innerHTML+=
+ '<div class="msg user"></div>';
+ chat.lastElementChild.textContent=text;
+
+ let reply="سڵاو! من ROZH AI ـم. بۆ وەڵامی ڕاستەقینە پێویستم بە API هەیە. 🤖";
+
+ chat.innerHTML+='<div class="msg bot"></div>';
+ chat.lastElementChild.textContent=reply;
+
+ q.value="";
+ chat.scrollTop=chat.scrollHeight;
+}
+</script>
+
+</body>
+</html>
